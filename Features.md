@@ -1,0 +1,5 @@
+- Player encapsulation
+- Item encapsulation
+- Easy network messages
+- Asset bundle loading helpers
+- Easy chat command handler
