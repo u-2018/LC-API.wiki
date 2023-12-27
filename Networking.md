@@ -4,10 +4,10 @@ LCAPI makes networking easy. As long as you have a serializable type, you can cr
 # Creating a handler
 
 ## On a method
-There are 2 main ways to create a network handler, the first is to add the `NetworkMessage` attribute to a method, like so:
+There are 2 main ways to create a network handler, the first is to add the `NetworkMessage` attribute to a **STATIC** method, like so:
 ```cs
 [NetworkMessage("LCAPI_EXAMPLE")]
-public void ExampleHandler(ulong sender, ExampleClass message)
+public static void ExampleHandler(ulong sender, ExampleClass message)
 {
 
 }
@@ -16,6 +16,8 @@ public void ExampleHandler(ulong sender, ExampleClass message)
 The first parameter of the attribute is the message's **unique** name. There is also an optional parameter to relay the message to self when broadcasting.
 
 The handler **MUST** have a `ulong, T` signature, where `T` is the type you will be broadcasting. The ulong parameter is the sender's client id.
+
+**THE METHOD MUST BE STATIC!**
 
 ## On a class
 The second method is to add the `NetworkMessage` attribute to a class that extends `NetworkMessageHandler`. Here's an example:
@@ -32,10 +34,10 @@ public class ExampleNetworkMessageClass : NetworkMessageHandler<ExampleClass>
 
 The same principals apply to this as the previous method, but it ensures your handler has the right signature.
 
-You can also create empty messages that will allow you to send a message with no body:
+You can also create empty messages that will allow you to send a message with no body (again static method):
 ```cs
 [NetworkMessage("LCAPI_EXAMPLE")]
-public void ExampleHandler(ulong sender)
+public static void ExampleHandler(ulong sender)
 {
 
 }
