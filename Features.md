@@ -1,5 +1,5 @@
 - Player encapsulation
 - Item encapsulation
-- [Easy network messages](../Networking)
+- [Easy network messages](Networking)
 - Asset bundle loading helpers
 - Easy chat command handler
