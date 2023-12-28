@@ -68,23 +68,28 @@ Network.Broadcast("LCAPI_EXAMPLE")
 The type of data you're sending **MUST** match the handler's expected type, or must not be present if the handler does not expect a body.
 
 # What can you send?
-You can send anything that is marked with the `[Serializable]` attribute. This allows you to make complex messages very easily.
+You can send anything that can be serialized to JSON using NewtonSoft.Json. This allows you to make complex messages very easily.
 
 Here's an example class:
 ```cs
-[System.Serializable]
 internal class ExampleClass
 {
-    public int value;
-    public string test;
-    public List<Vector3S> vector3s;
+    public int Value { get; set; }
+    public string Test { get; set; }
+    public List<Vector3S> Vector3s { get; set; }
 }
 ```
+
+# Notice 
+These are all properties, this is because NewtonSoft.Json does not serialize fields.
+
+## Value types
+Currently only reference types are supported at the top level, value types (those being structs and the other primitive types such as int, float, etc) may be supported at the top level in the future. You can still use those value types in a class, however, but the serializer cannot serialize them at the top level.
 
 ## Unity types
 The unmanaged unity types `Vector2, Vector3, Vector2Int, Vector3Int, Vector4, Quaternion, Color, Color32, Ray, Ray2D` are not serializable by default, however LCAPI provides serializers for you: `Vector2S, Vector3S, Vector2IntS, Vector3IntS, Vector4S, QuaternionS, ColorS, Color32S, RayS, Ray2DS`
 
-These have implicit conversions to and from the serialized to the unity type, so you can use them without issue, you just need to ensure your serializable class uses the serializer for the job. In the example class, you can see it uses a `List<Vector3S>` and **NOT** a `List<Vector3>`, this is because `Vector3` is not serializable.
+These have implicit conversions to and from the serialized to the unity type, so you can use them without issue, you just need to ensure your serializable class uses the serializer for the job. In the `ExampleClass`, you can see it uses a `List<Vector3S>` and **NOT** a `List<Vector3>`, this is because `Vector3` is not serializable.
 
 ### Implicit conversions
 Due to the implicit operators, you can use them nearly interchangeably, however. With the above `ExampleClass`, you can iterate `vector3s` like so:
@@ -95,7 +100,7 @@ foreach (Vector3 vector in exampleClass.vector3s)
 }
 ```
 
-Since `Vector3S` can be implicitly converted to `Vector3`, you can use `Vector3` instead of `Vector3S` when accessing. **The same applies to all other serializers.
+Since `Vector3S` can be implicitly converted to `Vector3`, you can use `Vector3` instead of `Vector3S` when accessing. **The same applies to all other serializers.**
 
 As a clear example, this is valid: `Vector3 vector = new Vector3S(32, 32, 32);` due to the implicit conversion.
 
