@@ -54,6 +54,16 @@ public class ExampleNetworkMessageClass : NetworkMessageHandler
 }
 ```
 
+# Registering the handlers
+LC API will not automatically recognize your want to register these messages, you will have to make a call to `Network.RegisterAll()` to register all your messages.
+
+If you wish for more flow control, you can register messages that reside in a specific type like so: `Network.RegisterAll(Type)`. This will allow you to control what is registered.
+
+You can call these methods at any time, the best time is in your mod's `Awake` method. LC API will handle the timing to register them and unregister them as players join/leave games.
+
+## Unregistering
+You should not unregister unless you are implementing hot reloading capability. Use `Network.UnregisterAll()` or `Network.UnregisterAll(Type)` to do so.
+
 # Broadcasting a message
 
 Now that you've got your handlers, you need to broadcast a message, this is simple:
